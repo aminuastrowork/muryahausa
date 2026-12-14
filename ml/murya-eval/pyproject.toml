@@ -1,0 +1,10 @@
+[project]
+name = "murya-eval"
+version = "0.1.0"
+description = "Standardized Hausa & Engausa WER/CER dialect evaluation harness"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

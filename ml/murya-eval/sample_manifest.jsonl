@@ -1,0 +1,5 @@
+{"dialect": "kano", "domain": "general", "reference": "Ina kwana, ya aiki da gajiyar hanya?", "hypothesis": "Ina kwana ya aiki da gajiyar hanya"}
+{"dialect": "sokoto", "domain": "health", "reference": "Ki kai yaro asibiti don a yi masa allurar rigakafi.", "hypothesis": "Ki kai yaro asibiti don a yi mashi allurar rigakafi"}
+{"dialect": "zaria", "domain": "fintech", "reference": "Aikin biyan kudin wuta da ruwa ta manhaja yana da sauki.", "hypothesis": "Aikin biyan kudin wuta da ruwa ta manhaja yana da sauki"}
+{"dialect": "bauchi", "domain": "agri", "reference": "Damina ta fara sauka, manoma sun fara shirin shuka.", "hypothesis": "Damina ta fara sauka manoma sun fara shirin shuka"}
+{"dialect": "engausa", "domain": "fintech", "reference": "Ka duba balance dinka kafin ka yi transfer din.", "hypothesis": "Ka duba balance dinka kafin kayi transfer din"}

@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #050712;
+  color: #f8fafc;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+.cosmo-canvas {
+  background-color: #050712;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.12) 0%, transparent 46%),
+    radial-gradient(1px 1px at 14% 22%, rgba(226, 232, 240, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 72% 16%, rgba(165, 243, 252, 0.65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 84% 58%, rgba(196, 181, 253, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 28% 72%, rgba(226, 232, 240, 0.45) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 56% 42%, rgba(110, 231, 183, 0.5) 50%, transparent 100%);
+  background-attachment: fixed;
+}
+
+.cosmo-card {
+  background: rgba(13, 19, 43, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  backdrop-filter: blur(12px);
+}
