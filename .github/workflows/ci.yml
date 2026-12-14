@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-api:
+    name: FastAPI Lint, Tests & Migrations
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
+
+      - name: Lint with ruff
+        run: .venv/bin/ruff check app tests
+
+      - name: Run pytest integration suite
+        run: .venv/bin/pytest -v
+
+      - name: Verify Alembic migrations
+        env:
+          DATABASE_URL: sqlite+aiosqlite:///./.ci_alembic.db
+        run: |
+          .venv/bin/alembic upgrade head
+          rm -f .ci_alembic.db
+
+  frontend-pwa:
+    name: Next.js PWA Typecheck, Lint & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/murya-collect
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/murya-collect/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Production build
+        env:
+          NEXT_PUBLIC_API_URL: https://api.example.invalid
+        run: npm run build
+
+  sdk-and-eval:
+    name: Python SDK & Dialect Eval Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test murya Python SDK
+        working-directory: packages/murya-sdk/python
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
+          .venv/bin/pytest -v
+
+      - name: Test ml/murya-eval harness
+        working-directory: ml/murya-eval
+        run: |
+          uv run --python 3.12 --with pytest pytest -v
+          python3 evaluate.py --manifest sample_manifest.jsonl

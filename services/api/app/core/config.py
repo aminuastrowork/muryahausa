@@ -1,6 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,6 +11,16 @@ class Settings(BaseSettings):
     app_name: str = "MuryaHausa API"
     app_version: str = "0.2.0"
     database_url: str = "postgresql+asyncpg://murya:murya_dev_password@localhost:5432/muryahausa"
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def ensure_asyncpg_driver(cls, value: str) -> str:
+        if isinstance(value, str):
+            if value.startswith("postgres://"):
+                return "postgresql+asyncpg://" + value[len("postgres://") :]
+            if value.startswith("postgresql://"):
+                return "postgresql+asyncpg://" + value[len("postgresql://") :]
+        return value
 
     jwt_secret_key: str = "dev-only-change-me-in-production-muryahausa"
     jwt_expire_minutes: int = 60 * 24 * 7  # 7 days for mobile 3G sessions

@@ -81,6 +81,15 @@ async def test_health_and_seed_catalog(client: AsyncClient) -> None:
     ).json()
     assert skipped_fintech["id"] != first_fintech["id"]
 
+    assert (
+        Settings(database_url="postgres://u:p@host:5432/db").database_url
+        == "postgresql+asyncpg://u:p@host:5432/db"
+    )
+    assert (
+        Settings(database_url="postgresql://u:p@host:5432/db").database_url
+        == "postgresql+asyncpg://u:p@host:5432/db"
+    )
+
 
 async def test_auth_register_login_me_and_protected_routes(client: AsyncClient) -> None:
     user, headers = await _register(client, "aminu_auth", "murya2026", "kano")
